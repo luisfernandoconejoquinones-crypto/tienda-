@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conejo Store</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Conejo Store</h1>
+
+    <div class="carrito-detalle">
+    <h3>🛒 Tu carrito</h3>
+    <ul id="lista-carrito"></ul>
+    <button onclick="vaciarCarrito()" class="btn-vaciar">Vaciar carrito</button>
+    </div>
+</header>
+<nav>
+    <a href="#" onclick="mostrarSeccion('inicio')">Inicio</a>
+    <a href="#" onclick="mostrarSeccion('mujer')">Mujer</a>
+    <a href="#" onclick="mostrarSeccion('hombre')">Hombre</a>
+    <a href="#" onclick="mostrarSeccion('ninos')">Niños</a>
+</nav>
+
+<section class="hero">
+    <div class="contenido-hero">
+        <h2>Nueva Colección </h2>
+        <p>Descubre lo último</p>
+        <a href="#mujer" class="btn-hero">Ver productos</a>
+    </div>
+</section>
+
+<input type="text" placeholder="Buscar producto..." class="buscador">
+
+<section id="inicio">
+    <h2>Bienvenido a Conejo Store</h2>
+    <p>Encuentra la mejor ropa aquí</p>
+</section>
+
+<section id="mujer">
+    <h2>Ropa de Mujer</h2>
+
+    <div class="contenedor-productos">
+
+        <div class="producto">
+            <span class="oferta">OFERTA</span>
+            <img src="img/mujer/camisa.jpg" alt="Camisa">
+            <h3>Camisa Moderna</h3>
+            <p>$50.000</p>
+
+         <div class="controles">
+        <button onclick="cambiarCantidad('camisa', -1)">-</button>
+        <span id="camisa">0</span>
+        <button onclick="cambiarCantidad('camisa', 1)">+</button>
+    </div>
+    </div>
+
+        <div class="producto">
+            <span class="oferta">OFERTA</span>
+            <img src="img/mujer/vestido.jpg" alt="Vestido">
+            <h3>Vestido Elegante</h3>
+            <p>$90.000</p>
+       
+        <div class="controles">
+        <button onclick="cambiarCantidad('vestido', -1)">-</button>
+        <span id="vestido">0</span>
+        <button onclick="cambiarCantidad('vestido', 1)">+</button>
+    </div>
+    </div>
+
+        <div class="producto">
+            <img src="img/mujer/blusa.jpg" alt="Blusa">
+            <h3>Blusa Casual</h3>
+            <p>$40.000</p>
+       
+        <div class="controles">
+        <button onclick="cambiarCantidad('blusa', -1)">-</button>
+        <span id="blusa">0</span>
+        <button onclick="cambiarCantidad('blusa', 1)">+</button>
+    </div>
+    </div>
+
+    </div>
+</section>
+
+<section id="hombre">
+    <h2>Ropa de Hombre</h2>
+
+    <div class="contenedor-productos">
+
+        <div class="producto">
+            <span class="oferta">OFERTA</span>
+            <img src="img/hombre/camisa.jpg" alt="Camisa">
+            <h3>Camisa Casual</h3>
+            <p>$60.000</p>
+       
+         <div class="controles">
+        <button onclick="cambiarCantidad('camisaH', -1)">-</button>
+        <span id="camisaH">0</span>
+        <button onclick="cambiarCantidad('camisaH', 1)">+</button>
+    </div>
+        </div>
+
+        <div class="producto">
+            <span class="oferta">OFERTA</span>
+            <img src="img/hombre/pantalon.jpg" alt="Pantalón">
+            <h3>Pantalón Clásico</h3>
+            <p>$100.000</p>
+       
+         <div class="controles">
+        <button onclick="cambiarCantidad('pantalon', -1)">-</button>
+        <span id="pantalon">0</span>
+        <button onclick="cambiarCantidad('pantalon', 1)">+</button>
+    </div>
+    </div>
+
+        <div class="producto">
+            <img src="img/hombre/chaqueta.jpg" alt="Chaqueta">
+            <h3>Chaqueta Moderna</h3>
+            <p>$150.000</p>
+        
+        
+    <div class="controles">
+        <button onclick="cambiarCantidad('chaqueta', -1)">-</button>
+        <span id="chaqueta">0</span>
+        <button onclick="cambiarCantidad('chaqueta', 1)">+</button>
+    </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="ninos" style="display:none;">
+    <h2>Ropa de Niños</h2>
+
+    <div class="contenedor-productos">
+
+        <div class="producto">
+            <img src="img/niños/camiseta.jpg" alt="Niño">
+            <h3>Camiseta Niño</h3>
+            <p>$30.000</p>
+
+            <div class="controles">
+                <button onclick="cambiarCantidad('nino1', -1)">-</button>
+                <span id="nino1">0</span>
+                <button onclick="cambiarCantidad('nino1', 1)">+</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+let carritoTotal = 0;
+let productos = JSON.parse(localStorage.getItem("carrito")) || {};
+
+function mostrarSeccion(id) {
+    let secciones = document.querySelectorAll("section");
+
+    secciones.forEach(sec => {
+        sec.style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+}
+
+function cambiarCantidad(id, cambio) {
+    if (!productos[id]) {
+        productos[id] = 0;
+    }
+
+    productos[id] += cambio;
+
+    if (productos[id] < 0) {
+        productos[id] = 0;
+    }
+
+    actualizar();
+}
+
+function actualizar() {
+    carritoTotal = 0;
+    let lista = document.getElementById("lista-carrito");
+    lista.innerHTML = "";
+
+    for (let id in productos) {
+        if (productos[id] > 0) {
+            carritoTotal += productos[id];
+
+            let li = document.createElement("li");
+            li.innerText = id + " x" + productos[id];
+            lista.appendChild(li);
+        }
+
+        let elemento = document.getElementById(id);
+        if (elemento) {
+            elemento.innerText = productos[id];
+        }
+    }
+
+    document.getElementById("carrito").innerText = carritoTotal;
+
+    localStorage.setItem("carrito", JSON.stringify(productos));
+}
+
+function vaciarCarrito() {
+    productos = {};
+    actualizar();
+}
+
+window.onload = actualizar;
+</script>
+</body>
+</html>
